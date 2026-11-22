@@ -3,6 +3,7 @@ package com.tennistracker.cli;
 import com.tennistracker.model.Match;
 import com.tennistracker.storage.MatchRepository;
 import com.tennistracker.util.ScoreValidator;
+import java.io.IOException;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.UUID;
@@ -61,9 +62,19 @@ public final class AddMatchCommand implements Callable<Integer> {
         // when logging multiple matches on the same day.
         String id = UUID.randomUUID().toString().substring(0, 8);
 
-        Match match = new Match(id, trimmedOpponent, score.trim(), matchDate.toString());
+        Match match = new Match(id, trimmedOpponent, score.trim(), matchDate);
         MatchRepository repository = new MatchRepository();
-        repository.save(match);
+        try {
+            repository.save(match);
+        } catch (IOException ex) {
+            // Convert checked storage I/O failures into ParameterException so Picocli exits
+            // cleanly with a readable message instead of dumping a raw stack trace.
+            throw new ParameterException(
+                    spec.commandLine(),
+                    "Failed to save match to storage: " + ex.getMessage(),
+                    ex
+            );
+        }
 
         System.out.println("Saved match [" + match.getId() + "] vs " + match.getOpponent()
                 + " (" + match.getScore() + ") on " + match.getDate());
