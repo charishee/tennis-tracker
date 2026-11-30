@@ -18,8 +18,7 @@ Step 8: Test the program
 
 - `tennis-tracker` uses Picocli subcommands (`add` and `list`) to parse arguments, validate scores and dates at the CLI boundary, and persist match records as JSON via Jackson. Existing match files without a `notes` field still deserialize cleanly with empty notes (`""`) for backward compatibility.
   
-<img width="1372" height="551" alt="Tools Final Project Flowchart drawio" src="https://github.com/user-attachments/assets/1ac73e6e-ed36-4e7f-ba27-e02398ba7c11" />
-
+![Tennis Tracker Flowchart](docs/flowchart.png)
 
 ## Tech Stack
 
