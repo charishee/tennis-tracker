@@ -60,24 +60,22 @@ Saved match [a1b2c3d4] vs Jordan Lee (6-4, 7-5) on 2026-11-27 | Notes: Strong se
 
 ## Roadmap
 
+### MVP (Completed)
+- [x] Set up Maven project structure and Picocli CLI entry point (`TennisTrackerApp`)
+- [x] Implement `add` command to log matches with opponent (`-o`), score (`-s`), and date (`-d`)
+- [x] Implement `list` command to display saved match history in the terminal
+- [x] Persist match records locally using Jackson JSON serialization (`data/matches.json`)
+- [x] Add input validation and date parsing utilities (`DateParser`)
+- [x] Write JUnit test suite covering match logging, persistence, and edge cases
 
-[x] Write notes about the match (-n / --notes)
+### Post-MVP & Polish (Completed)
+- [x] Add optional match notes (`-n` / `--notes`) to `add` and `list` commands with null-safe handling
+- [x] Add full setup/usage documentation in `README.md`
 
-[ ] Track how long the match took
-
-[ ] Graph tracker to see growth - monthly, every 6 months, every year
-
-[ ] Mark if match is in UTR or not
-
-[ ] Tennis journal
-
-[ ] Mark different types of matches (2 out of 3 sets, 5 sets, 3 sets, pro set, tiebreaker, etc.)
-
-[ ] Gamify match tracking
-
-[ ] Mark whether a match was completed or not
-
-[ ] Calendar view for matches - both to see past matches and schedule reminders for new ones
+### Future Enhancements
+- [ ] Add `stats` command to calculate win-loss record and head-to-head summaries
+- [ ] Support filtering matches by opponent, surface, or date range
+- [ ] Expand CLI data layer into a web dashboard interface
   
 [Tools Final Project  - Eisenhower Matrix.pdf](https://github.com/user-attachments/files/34308938/Tools.Final.Project.-.Eisenhower.Matrix.pdf)
 
