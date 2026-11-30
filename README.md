@@ -4,15 +4,14 @@ A Java command-line tool for logging tennis matches with optional notes and list
 ## The Problem
 
 As a tennis player, I play a lot of matches and shorter games, and there's no one-place stop to log my matches and track my goals. Because of this, I'm making a comprehensive way to track my tournament and outside matches since not all of them get logged to UTR, and it'd be helpful to have a system in place to do so. 
-
-## MVP Scope
-Step 1: Set up Git repo and development environment
-Step 2: Create the match data model
-Step 3: Add Jackson JSON file storage engine
-Step 4: Build a raw string score validator
-Step 5: Integrate Picocli base command structure
-Step 6: Implement the 'add match' command
-Step 7: Implement the 'list matches' command
+ 
+Step 1: Set up Git repo and development environment<br>
+Step 2: Create the match data model<br>
+Step 3: Add Jackson JSON file storage engine<br>
+Step 4: Build a raw string score validator<br>
+Step 5: Integrate Picocli base command structure<br>
+Step 6: Implement the 'add match' command<br>
+Step 7: Implement the 'list matches' command<br>
 Step 8: Test the program
 
 ## How It Works
@@ -36,26 +35,26 @@ Step 8: Test the program
 
 ### Clone, Build, and Test
 
-git clone [https://github.com/charishee/tennis-tracker.git](https://github.com/charishee/tennis-tracker.git)
-cd tennis-tracker
-mvn clean test
-mvn dependency:build-classpath "-Dmdep.outputFile=cp.txt" -q
+git clone [https://github.com/charishee/tennis-tracker.git](https://github.com/charishee/tennis-tracker.git)<br>
+cd tennis-tracker<br>
+mvn clean test<br>
+mvn dependency:build-classpath "-Dmdep.outputFile=cp.txt" -q<br>
 
 ## Usage
 
 # PowerShell
-$cp = "target\classes;" + (Get-Content cp.txt -Raw).Trim()
-java -cp $cp com.tennistracker.cli.TennisTrackerApp add -o "Jordan Lee" -s "6-4, 7-5" -d "2026-11-27" -n "Strong second serve on ad side" (Can input data of choice)
-java -cp $cp com.tennistracker.cli.TennisTrackerApp list
+$cp = "target\classes;" + (Get-Content cp.txt -Raw).Trim()<br>
+java -cp $cp com.tennistracker.cli.TennisTrackerApp add -o "Jordan Lee" -s "6-4, 7-5" -d "2026-11-27" -n "Strong second serve on ad side" (Can input data of choice)<br>
+java -cp $cp com.tennistracker.cli.TennisTrackerApp list<br>
 
 # Bash / macOS / Linux
-CP="target/classes:$(cat cp.txt)"
-java -cp "$CP" com.tennistracker.cli.TennisTrackerApp add -o "Jordan Lee" -s "6-4, 7-5" -d "2026-11-27" -n "Strong second serve on ad side" (Can input data of choice)
-java -cp "$CP" com.tennistracker.cli.TennisTrackerApp list
+CP="target/classes:$(cat cp.txt)"<br>
+java -cp "$CP" com.tennistracker.cli.TennisTrackerApp add -o "Jordan Lee" -s "6-4, 7-5" -d "2026-11-27" -n "Strong second serve on ad side" (Can input data of choice)<br>
+java -cp "$CP" com.tennistracker.cli.TennisTrackerApp list<br>
 
 # Example Output
-Saved match [a1b2c3d4] vs Jordan Lee (6-4, 7-5) on 2026-11-27 | Notes: Strong second serve on ad side
-2026-11-27 | vs Jordan Lee | 6-4, 7-5 [a1b2c3d4] | Notes: Strong second serve on ad side
+Saved match [a1b2c3d4] vs Jordan Lee (6-4, 7-5) on 2026-11-27 | Notes: Strong second serve on ad side<br>
+2026-11-27 | vs Jordan Lee | 6-4, 7-5 [a1b2c3d4] | Notes: Strong second serve on ad side<br>
 
 # Demo
 https://youtu.be/dsPTvPU2HWY
