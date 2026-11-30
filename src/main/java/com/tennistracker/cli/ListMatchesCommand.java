@@ -51,8 +51,11 @@ public final class ListMatchesCommand implements Callable<Integer> {
         // Single-line pipe-delimited output keeps terminal scanning fast and makes records
         // easy to grep or pipe into shell tools without complex table-wrapping logic.
         for (Match match : matches) {
+            String notePart = (match.getNotes() == null || match.getNotes().isEmpty())
+                    ? ""
+                    : " | Notes: " + match.getNotes();
             System.out.println(match.getDate() + " | vs " + match.getOpponent()
-                    + " | " + match.getScore() + " [" + match.getId() + "]");
+                    + " | " + match.getScore() + " [" + match.getId() + "]" + notePart);
         }
         return 0;
     }

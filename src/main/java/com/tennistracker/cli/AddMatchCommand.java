@@ -41,6 +41,13 @@ public final class AddMatchCommand implements Callable<Integer> {
     )
     private String dateInput;
 
+    @Option(
+            names = {"-n", "--notes"},
+            defaultValue = "",
+            description = "Optional post-match notes (e.g., \"Strong second serve, struggled on backhand slice\")."
+    )
+    private String notes;
+
     @Override
     public Integer call() {
         String trimmedOpponent = opponent == null ? "" : opponent.trim();
@@ -62,7 +69,7 @@ public final class AddMatchCommand implements Callable<Integer> {
         // when logging multiple matches on the same day.
         String id = UUID.randomUUID().toString().substring(0, 8);
 
-        Match match = new Match(id, trimmedOpponent, score.trim(), matchDate);
+        Match match = new Match(id, trimmedOpponent, score.trim(), matchDate, notes);
         MatchRepository repository = new MatchRepository();
         try {
             repository.save(match);
@@ -76,8 +83,9 @@ public final class AddMatchCommand implements Callable<Integer> {
             );
         }
 
+        String noteSuffix = match.getNotes().isEmpty() ? "" : " | Notes: " + match.getNotes();
         System.out.println("Saved match [" + match.getId() + "] vs " + match.getOpponent()
-                + " (" + match.getScore() + ") on " + match.getDate());
+                + " (" + match.getScore() + ") on " + match.getDate() + noteSuffix);
         return 0;
     }
 

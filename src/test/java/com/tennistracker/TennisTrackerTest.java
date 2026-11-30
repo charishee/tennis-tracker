@@ -35,7 +35,13 @@ class TennisTrackerTest {
         Path storageFile = tempDir.resolve("matches.json");
         MatchRepository repository = new MatchRepository(storageFile);
 
-        Match expected = new Match("abc12345", "Jordan Lee", "6-4, 7-5", LocalDate.of(2026, 11, 18));
+        Match expected = new Match(
+                "abc12345",
+                "Jordan Lee",
+                "6-4, 7-5",
+                LocalDate.of(2026, 11, 18),
+                "Deep second serves on ad side"
+        );
         repository.save(expected);
 
         List<Match> loaded = repository.findAll();
@@ -44,5 +50,13 @@ class TennisTrackerTest {
         assertEquals("Jordan Lee", loaded.get(0).getOpponent());
         assertEquals("6-4, 7-5", loaded.get(0).getScore());
         assertEquals(LocalDate.of(2026, 11, 18), loaded.get(0).getDate());
+        assertEquals("Deep second serves on ad side", loaded.get(0).getNotes());
+    }
+
+    @Test
+    void matchNormalizesNullNotesToEmptyString() {
+        // Ensures older JSON records created before the notes field was added deserialize cleanly.
+        Match match = new Match("def67890", "Alex Rivera", "6-3, 6-4", LocalDate.of(2026, 11, 12), null);
+        assertEquals("", match.getNotes());
     }
 }
