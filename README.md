@@ -1,6 +1,6 @@
 # tennis-tracker
 
-Ultimately, I'm going to build a website to track all this information, but for now, I'm going to create a java command line tool that will store matches and be able to return them in a list when prompted
+A Java command-line tool for logging tennis matches with optional notes and listing recorded results from local JSON storage.
 ## The Problem
 
 As a tennis player, I play a lot of matches and shorter games, and there's no one-place stop to log my matches and track my goals. Because of this, I'm making a comprehensive way to track my tournament and outside matches since not all of them get logged to UTR, and it'd be helpful to have a system in place to do so. 
@@ -17,40 +17,67 @@ Step 8: Test the program
 
 ## How It Works
 
-- (insert bullet points later)
+- `tennis-tracker` uses Picocli subcommands (`add` and `list`) to parse arguments, validate scores and dates at the CLI boundary, and persist match records as JSON via Jackson. Existing match files without a `notes` field still deserialize cleanly with empty notes (`""`) for backward compatibility.
   
 <img width="1372" height="551" alt="Tools Final Project Flowchart drawio" src="https://github.com/user-attachments/assets/1ac73e6e-ed36-4e7f-ba27-e02398ba7c11" />
 
 
 ## Tech Stack
 
-- Writing in Java, later HMTL/CSS
-- External Libraries: Picocli, H2 Database
-- To store data: Jackson for JSON file or Apache Commons CSV for CSV file
+- **Language:** Java 17 (planned future web UI: HTML/CSS)
+- **CLI & Testing:** Picocli, JUnit 5
+- **Build & Storage:** Apache Maven, Jackson JSON (`data/matches.json`)
 
 ## Setup
 
+### Prerequisites
+- Java 17 (`java -version`)
+- Apache Maven (`mvn -version`)
+
+### Clone, Build, and Test
+
 ```bash
-git clone https://github.com/charishee/tennis-tracker
+git clone [https://github.com/charishee/tennis-tracker.git](https://github.com/charishee/tennis-tracker.git)
 cd tennis-tracker
-./install.sh 
-```
+mvn clean test
+mvn dependency:build-classpath -Dmdep.outputFile=cp.txt -q
 
 ## Usage
 
-- N/A for now
+# PowerShell
+$cp = "target\classes;" + (Get-Content cp.txt -Raw).Trim()
+java -cp $cp com.tennistracker.cli.TennisTrackerApp add -o "Jordan Lee" -s "6-4, 7-5" -d "2026-11-27" -n "Strong second serve on ad side" (Can input data of choice)
+java -cp $cp com.tennistracker.cli.TennisTrackerApp list
+
+# Bash / macOS / Linux
+CP="target/classes:$(cat cp.txt)"
+java -cp "$CP" com.tennistracker.cli.TennisTrackerApp add -o "Jordan Lee" -s "6-4, 7-5" -d "2026-11-27" -n "Strong second serve on ad side" (Can input data of choice)
+java -cp "$CP" com.tennistracker.cli.TennisTrackerApp list
+
+# Example Output
+Saved match [a1b2c3d4] vs Jordan Lee (6-4, 7-5) on 2026-11-27 | Notes: Strong second serve on ad side
+2026-11-27 | vs Jordan Lee | 6-4, 7-5 [a1b2c3d4] | Notes: Strong second serve on ad side
+
 ## Roadmap
 
 
-- how long the match took
-- graph tracker to see growth - monthly, every 6 months, every year
-- write notes about the match
-- be able to mark if match is in UTR or not
-- tennis journal
-- mark different types of matches, 2 out of 3 set, 5 set, 3 set, pro set, tiebreaker, etc
-- gamify it!
-- mark whether it was completed or not
-- calendar view for matches - both to see past matches and also schedule reminders for new ones
+[x] Write notes about the match (-n / --notes)
+
+[ ] Track how long the match took
+
+[ ] Graph tracker to see growth - monthly, every 6 months, every year
+
+[ ] Mark if match is in UTR or not
+
+[ ] Tennis journal
+
+[ ] Mark different types of matches (2 out of 3 sets, 5 sets, 3 sets, pro set, tiebreaker, etc.)
+
+[ ] Gamify match tracking
+
+[ ] Mark whether a match was completed or not
+
+[ ] Calendar view for matches - both to see past matches and schedule reminders for new ones
   
 [Tools Final Project  - Eisenhower Matrix.pdf](https://github.com/user-attachments/files/34308938/Tools.Final.Project.-.Eisenhower.Matrix.pdf)
 
