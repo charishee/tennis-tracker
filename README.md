@@ -36,11 +36,10 @@ Step 8: Test the program
 
 ### Clone, Build, and Test
 
-```bash
 git clone [https://github.com/charishee/tennis-tracker.git](https://github.com/charishee/tennis-tracker.git)
 cd tennis-tracker
 mvn clean test
-mvn dependency:build-classpath -Dmdep.outputFile=cp.txt -q
+mvn dependency:build-classpath "-Dmdep.outputFile=cp.txt" -q
 
 ## Usage
 
@@ -57,6 +56,9 @@ java -cp "$CP" com.tennistracker.cli.TennisTrackerApp list
 # Example Output
 Saved match [a1b2c3d4] vs Jordan Lee (6-4, 7-5) on 2026-11-27 | Notes: Strong second serve on ad side
 2026-11-27 | vs Jordan Lee | 6-4, 7-5 [a1b2c3d4] | Notes: Strong second serve on ad side
+
+# Demo
+https://youtu.be/dsPTvPU2HWY
 
 ## Roadmap
 
@@ -76,7 +78,8 @@ Saved match [a1b2c3d4] vs Jordan Lee (6-4, 7-5) on 2026-11-27 | Notes: Strong se
 - [ ] Add `stats` command to calculate win-loss record and head-to-head summaries
 - [ ] Support filtering matches by opponent, surface, or date range
 - [ ] Expand CLI data layer into a web dashboard interface
-  
+
+# Eisenhower Matrix
 [Tools Final Project  - Eisenhower Matrix.pdf](https://github.com/user-attachments/files/34308938/Tools.Final.Project.-.Eisenhower.Matrix.pdf)
 
 
